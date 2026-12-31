@@ -50,7 +50,11 @@ object YuvSampler {
 
         val out = IntArray(outWidth * outHeight)
         val cStride = max(1, chromaPixelStride)
-        val maxChromaIndex = max(uPlane.capacity(), vPlane.capacity())
+        // I piani semi-planari condividono un buffer: U a position 0, V a position 1.
+        // Gli accessi assoluti (get(index)) ignorano la position, va sommata come base.
+        val yBase = yPlane.position()
+        val uBase = uPlane.position()
+        val vBase = vPlane.position()
 
         for (dy in 0 until outHeight) {
             val ry = top + (dy + 0.5f) * cropH / outHeight
@@ -67,11 +71,13 @@ object YuvSampler {
                     else -> { bx = MathUtil.clamp((width - 1f - ry).toInt(), 0, width - 1); by = MathUtil.clamp(rx.toInt(), 0, height - 1) }
                 }
 
-                val yIdx = min(by * lumaRowStride + bx, yPlane.capacity() - 1)
-                val y = yPlane.get(max(0, yIdx)).toInt() and 0xFF
+                val yIdx = min(by * lumaRowStride + bx, yPlane.capacity() - 1 - yBase)
+                val y = yPlane.get(max(yBase, yBase + yIdx)).toInt() and 0xFF
                 val cIdx = (by / 2) * chromaRowStride + (bx / 2) * cStride
-                val u = if (cIdx < maxChromaIndex) uPlane.get(max(0, cIdx)).toInt() and 0xFF else 128
-                val v = if (cIdx < maxChromaIndex) vPlane.get(max(0, cIdx)).toInt() and 0xFF else 128
+                val uIdx = cIdx + uBase
+                val vIdx = cIdx + vBase
+                val u = if (uIdx in 0 until uPlane.capacity()) uPlane.get(uIdx).toInt() and 0xFF else 128
+                val v = if (vIdx in 0 until vPlane.capacity()) vPlane.get(vIdx).toInt() and 0xFF else 128
 
                 val c = y - 16
                 val d = u - 128
