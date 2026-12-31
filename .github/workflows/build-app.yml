@@ -34,16 +34,40 @@ jobs:
       - name: Cache Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # I runner ubuntu-latest hanno gia' Android SDK + sdkmanager preinstallati:
-      # niente action esterna, installiamo solo platform 35 e build-tools.
+      # Cerca sdkmanager dove il runner lo ha messo; se non c'e', installa i
+      # command-line tools ufficiali. Poi platform 35 + build-tools 35.
       - name: Android SDK platform 35
-        env:
-          ANDROID_HOME: ${{ env.ANDROID_HOME || '/usr/local/lib/android/sdk' }}
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-          sdkmanager --list_installed | grep -E "platforms;android-35|build-tools;35" || true
+          SDKMANAGER=""
+          SDK_ROOT=""
+          for d in "${ANDROID_HOME:-}" /usr/local/lib/android/sdk "$HOME/Android/Sdk" /opt/android-sdk; do
+            [ -n "$d" ] || continue
+            if [ -x "$d/cmdline-tools/latest/bin/sdkmanager" ]; then
+              SDKMANAGER="$d/cmdline-tools/latest/bin/sdkmanager"
+              SDK_ROOT="$d"
+              break
+            fi
+            found=$(find "$d" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)
+            if [ -n "$found" ]; then
+              SDKMANAGER="$found"
+              SDK_ROOT="$d"
+              break
+            fi
+          done
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager non trovato: installo i cmdline-tools"
+            SDK_ROOT="$HOME/android-sdk"
+            mkdir -p "$SDK_ROOT/cmdline-tools"
+            curl -fsSL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            unzip -q /tmp/cmdtools.zip -d "$SDK_ROOT/cmdline-tools"
+            mv "$SDK_ROOT/cmdline-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
+            SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          echo "SDK_ROOT=$SDK_ROOT"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platforms;android-35" "build-tools;35.0.0"
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --list_installed | grep -E "platforms;android-35|build-tools;35" || true
 
       - name: Build e test JVM
         run: |
