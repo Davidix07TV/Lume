@@ -72,7 +72,17 @@ jobs:
       - name: Build e test JVM
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
+          set +e
+          ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/build.log"
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            echo "## Errori build" >> "$GITHUB_STEP_SUMMARY"
+            grep -E "^e: |FAILURE:|What went wrong" -A 8 "$RUNNER_TEMP/build.log" | head -n 160 >> "$GITHUB_STEP_SUMMARY" || true
+            grep -E "^e: " "$RUNNER_TEMP/build.log" | head -n 40 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+          exit "$code"
 
       - name: APK debug come artifact
         uses: actions/upload-artifact@v4
