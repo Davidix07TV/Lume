@@ -383,6 +383,15 @@ object SceneAnalysisCore {
         return best
     }
 
+    /** Percentile [q] (0..1) di un array: ordinamento completo, frame piccoli (144x180). */
+    private fun percentile(values: FloatArray, q: Float): Float {
+        if (values.isEmpty()) return 0f
+        val sorted = values.copyOf()
+        sorted.sort()
+        val idx = MathUtil.clamp((q * (sorted.size - 1)).toInt(), 0, sorted.size - 1)
+        return sorted[idx]
+    }
+
     private data class LightMetrics(val quality: Float, val backlight: Float, val direction: Float)
 
     private fun lightMetrics(
