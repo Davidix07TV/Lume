@@ -1,0 +1,72 @@
+<resources>
+    <string name="app_name">Lume</string>
+    <string name="app_tagline">Guida AI in tempo reale, tutto sul dispositivo</string>
+
+    <string name="hint_left">Spostati a sinistra</string>
+    <string name="hint_right">Spostati a destra</string>
+    <string name="hint_forward">Fai un passo avanti</string>
+    <string name="hint_backward">Fai un passo indietro</string>
+    <string name="hint_tilt_up">Alza leggermente l\'angolo</string>
+    <string name="hint_rotate_left">Ruota a sinistra</string>
+    <string name="hint_rotate_right">Ruota a destra</string>
+    <string name="hint_avoid_backlight">Evita il controluce</string>
+    <string name="hint_more_light">Cerca più luce</string>
+    <string name="hint_less_light">Attenua la luce</string>
+    <string name="hint_find_subject">Inquadra un soggetto</string>
+    <string name="hint_hold_still">Tieni fermo</string>
+    <string name="hint_searching">Inquadratura…</string>
+    <string name="hint_ready">Scatta ora</string>
+    <string name="hint_refine">Zoom automatico</string>
+
+    <string name="note_bright">Alte luci</string>
+    <string name="note_dark">Luce scarsa</string>
+    <string name="note_backlight">Controluce</string>
+
+    <string name="capture">Scatta</string>
+    <string name="refine">Zoom automatico</string>
+    <string name="cancel">Annulla</string>
+    <string name="close">Chiudi</string>
+    <string name="save">Salva in galleria</string>
+    <string name="saved">Salvato in galleria</string>
+    <string name="share">Condividi</string>
+    <string name="delete">Elimina</string>
+    <string name="compare">Prima / Dopo</string>
+    <string name="before">Prima</string>
+    <string name="after">Dopo</string>
+
+    <string name="torch_on">Attiva torcia</string>
+    <string name="torch_off">Disattiva torcia</string>
+    <string name="flip_camera">Ruota fotocamera</string>
+    <string name="zoom_in">Aumenta zoom</string>
+    <string name="zoom_out">Riduci zoom</string>
+    <string name="grid_toggle">Griglia a terzi</string>
+    <string name="level_toggle">Livella</string>
+    <string name="settings">Impostazioni</string>
+    <string name="gallery">Galleria</string>
+
+    <string name="permission_title">Lume ha bisogno della fotocamera</string>
+    <string name="permission_body">Le immagini restano sul tuo dispositivo. Nessun upload, nessun tracciamento, nessun permesso Internet.</string>
+    <string name="permission_grant">Consenti fotocamera</string>
+
+    <string name="settings_auto_zoom_title">Zoom automatico sul soggetto</string>
+    <string name="settings_grid_title">Griglia a terzi</string>
+    <string name="settings_level_title">Livella orizzonte</string>
+    <string name="settings_haptic_title">Vibrazione quando pronto</string>
+    <string name="settings_quality_title">Qualità salvataggio</string>
+    <string name="settings_provider_title">Motore di analisi</string>
+    <string name="settings_about">Lume %1$s · on-device · AGPL-3.0</string>
+
+    <string name="preset_auto">Auto</string>
+    <string name="preset_naturale">Naturale</string>
+    <string name="preset_vivido">Vivido</string>
+    <string name="preset_mono">Bianco e Nero</string>
+    <string name="preset_title">Preset di miglioramento</string>
+
+    <string name="gallery_empty">Nessuna foto salvata in Lume</string>
+    <string name="photo_details">Dettagli scatto</string>
+    <string name="photo_score">Spot Score</string>
+    <string name="photo_lens">Ottica</string>
+    <string name="photo_zoom">Zoom</string>
+    <string name="photo_date">Data</string>
+    <string name="photo_preset">Preset</string>
+</resources>
