@@ -63,7 +63,9 @@ class GuidanceEngine {
         }
         if (hintStreak >= HINT_FRAMES) stableHint = candidate
 
-        val inCooldown = nowMs - lastAutoZoomAtMs < COOLDOWN_MS
+        // Attenzione: con lastAutoZoomAtMs = Long.MIN_VALUE la sottrazione va in
+        // overflow e il cooldown risulterebbe sempre attivo. Sentinella esplicita.
+        val inCooldown = lastAutoZoomAtMs != Long.MIN_VALUE && nowMs - lastAutoZoomAtMs < COOLDOWN_MS
         val crop = analysis.suggestedCrop
         val canAutoZoom = autoZoomEnabled &&
             !inCooldown &&

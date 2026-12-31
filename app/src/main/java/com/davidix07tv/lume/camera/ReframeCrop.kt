@@ -130,6 +130,9 @@ object ReframeCrop {
         t: Float
     ): NormRect {
         val start = from ?: NormRect(0f, 0f, 1f, 1f)
+        // Estremi esatti: a t=0 si parte dalla vista intera, a t=1 si arriva al target.
+        if (t <= 0f) return start.clamp01()
+        if (t >= 1f) return to.clamp01()
         val e = MathUtil.smoothstep(0f, 1f, MathUtil.clamp01(t))
         return NormRect(
             MathUtil.lerp(start.x, to.x, e),

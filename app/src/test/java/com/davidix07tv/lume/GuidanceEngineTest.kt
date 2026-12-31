@@ -114,10 +114,10 @@ class GuidanceEngineTest {
     @Test
     fun hapticOnlyOnReadyEntry() {
         val engine = GuidanceEngine()
-        feed(engine, testAnalysis(score = 90), 3)
-        val first = engine.update(testAnalysis(score = 90), 1f, 2_000L)
+        // Il primo frame a 90 entra subito in READY: vibrazione solo lì.
+        val first = engine.update(testAnalysis(score = 90), 1f, 1_000L)
         assertTrue(first.haptic)
-        val second = engine.update(testAnalysis(score = 90), 1f, 2_100L)
+        val second = engine.update(testAnalysis(score = 90), 1f, 1_100L)
         assertFalse(second.haptic)
     }
 
