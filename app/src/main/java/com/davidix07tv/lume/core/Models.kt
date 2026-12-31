@@ -10,10 +10,10 @@ data class IntRect(val left: Int, val top: Int, val right: Int, val bottom: Int)
     val area: Long get() = width.toLong() * height.toLong()
 
     fun clampTo(bounds: IntRect): IntRect = IntRect(
-        left = clamp(left, bounds.left, bounds.right),
-        top = clamp(top, bounds.top, bounds.bottom),
-        right = clamp(right, bounds.left, bounds.right),
-        bottom = clamp(bottom, bounds.top, bounds.bottom)
+        left = MathUtil.clamp(left, bounds.left, bounds.right),
+        top = MathUtil.clamp(top, bounds.top, bounds.bottom),
+        right = MathUtil.clamp(right, bounds.left, bounds.right),
+        bottom = MathUtil.clamp(bottom, bounds.top, bounds.bottom)
     )
 
     fun translated(dx: Int, dy: Int): IntRect =
@@ -71,6 +71,7 @@ enum class GuidanceHint(val label: String) {
     FORWARD("Fai un passo avanti"),
     BACKWARD("Fai un passo indietro"),
     TILT_UP("Alza leggermente l'angolo"),
+    TILT_DOWN("Abbassa leggermente l'angolo"),
     ROTATE_LEFT("Ruota a sinistra"),
     ROTATE_RIGHT("Ruota a destra"),
     AVOID_BACKLIGHT("Evita il controluce"),

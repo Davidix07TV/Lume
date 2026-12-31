@@ -427,7 +427,8 @@ object SceneAnalysisCore {
         val dy = b - t
         val direction = (Math.toDegrees(kotlin.math.atan2(dy.toDouble(), dx.toDouble()))).toFloat()
 
-        val exposure = kotlin.math.exp(-kotlin.math.pow((meanLuma - 0.52f) / 0.30f, 2.0)).toFloat()
+        val exposureArg = (meanLuma - 0.52f) / 0.30f
+        val exposure = kotlin.math.exp(-(exposureArg * exposureArg).toDouble()).toFloat()
         val clipPenalty = MathUtil.clamp01(clippedHigh * 3.2f + clippedLow * 1.6f)
         val contrastQuality = MathUtil.smoothstep(0.08f, 0.38f, contrast)
         val quality = MathUtil.clamp01(

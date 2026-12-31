@@ -4,6 +4,8 @@ import com.davidix07tv.lume.core.FrameSpec
 import com.davidix07tv.lume.core.IntRect
 import com.davidix07tv.lume.core.MathUtil
 import com.davidix07tv.lume.core.NormRect
+import kotlin.math.max
+import kotlin.math.min
 
 /**
  * Matematica pura del reframing: dal riquadro suggerito WYSIWYG (frazioni del viewport 4:5)

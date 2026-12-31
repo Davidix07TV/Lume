@@ -179,7 +179,7 @@ class CameraEngine(
 
     fun takePicture(onSuccess: (ImageProxy) -> Unit, onError: (ImageCaptureException) -> Unit) {
         val capture = imageCapture ?: run {
-            onError(ImageCaptureException(ImageCapture.ERROR_CAMERA_CLOSED, "Fotocamera non pronta"))
+            onError(ImageCaptureException(ImageCapture.ERROR_CAMERA_CLOSED, "Fotocamera non pronta", null))
             return
         }
         capture.takePicture(

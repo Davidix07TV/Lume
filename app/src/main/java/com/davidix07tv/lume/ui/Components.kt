@@ -90,7 +90,8 @@ fun HintPill(
     text: String,
     modifier: Modifier = Modifier,
     accent: Color = LumeAmber,
-    leadingIcon: LumeIcon? = null
+    leadingIcon: LumeIcon? = null,
+    textColor: Color = LumeText
 ) {
     Row(
         modifier = modifier
