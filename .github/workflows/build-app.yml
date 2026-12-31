@@ -77,10 +77,23 @@ jobs:
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
             echo "## Errori build" >> "$GITHUB_STEP_SUMMARY"
-            grep -E "^e: |FAILURE:|What went wrong" -A 8 "$RUNNER_TEMP/build.log" | head -n 160 >> "$GITHUB_STEP_SUMMARY" || true
-            grep -E "^e: " "$RUNNER_TEMP/build.log" | head -n 40 | while IFS= read -r line; do
+            grep -E "^e: |FAILED|AssertionError|FAILURE:|What went wrong" -A 8 "$RUNNER_TEMP/build.log" | head -n 200 >> "$GITHUB_STEP_SUMMARY" || true
+            grep -E "^e: | FAILED|AssertionError" "$RUNNER_TEMP/build.log" | head -n 40 | while IFS= read -r line; do
               echo "::error::$line"
             done
+            python3 - <<'PYEOF'
+            import glob, xml.etree.ElementTree as ET
+            for path in glob.glob("app/build/test-results/testDebugUnitTest/TEST-*.xml"):
+                try:
+                    root = ET.parse(path).getroot()
+                except Exception:
+                    continue
+                for tc in root.iter("testcase"):
+                    for fail in list(tc.findall("failure")) + list(tc.findall("error")):
+                        name = tc.get("name", "?")
+                        msg = (fail.get("message") or "").replace("\n", " ")[:300]
+                        print(f"::error::TEST {name}: {msg}")
+            PYEOF
           fi
           exit "$code"
 
