@@ -170,10 +170,10 @@ private fun ComparisonImage(
         androidx.compose.foundation.Canvas(modifier = Modifier.matchParentSize()) {
             val w = size.width
             val h = size.height
-            drawImage(after, dstOffset = androidx.compose.ui.unit.IntOffset.Zero, dstSize = androidx.compose.ui.geometry.Size(w, h))
+            drawImage(after, dstOffset = androidx.compose.ui.unit.IntOffset.Zero, dstSize = androidx.compose.ui.unit.IntSize(w.toInt(), h.toInt()))
             if (showCompare) {
                 clipRect(left = 0f, top = 0f, right = w * split, bottom = h) {
-                    drawImage(before, dstOffset = androidx.compose.ui.unit.IntOffset.Zero, dstSize = androidx.compose.ui.geometry.Size(w, h))
+                    drawImage(before, dstOffset = androidx.compose.ui.unit.IntOffset.Zero, dstSize = androidx.compose.ui.unit.IntSize(w.toInt(), h.toInt()))
                 }
                 val x = w * split
                 drawLine(
