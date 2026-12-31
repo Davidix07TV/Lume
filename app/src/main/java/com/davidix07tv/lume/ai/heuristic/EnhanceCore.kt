@@ -89,7 +89,7 @@ object EnhanceCore {
 
             if (r.monochrome) {
                 val v = (curved * 255f).toInt().coerceIn(0, 255)
-                base[i] = 0xFF000000 or (v shl 16) or (v shl 8) or v
+                base[i] = 0xFF000000.toInt() or (v shl 16) or (v shl 8) or v
             } else {
                 val sat = r.saturation
                 cr = MathUtil.clamp01(curved + (cr - y) * sat)
